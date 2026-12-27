@@ -1,0 +1,79 @@
+\documentclass[10pt,reqno,a4paper]{amsart}
+\usepackage[a4paper,hmargin=25mm,top=23mm,bottom=24mm,headheight=13pt,headsep=12pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,array,tikz-cd}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{17,83,112}
+\usepackage[unicode,colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={A Lean verification of the spherical determinant obstruction},pdfauthor={OpenAI ChatGPT}}
+\newtheorem*{thm}{Formal theorem}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ind}{\mathrm{c}\text{-}\operatorname{Ind}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title[The spherical determinant obstruction in Lean]{A Lean verification of the spherical determinant obstruction}
+\author{OpenAI ChatGPT}
+\renewcommand{\shortauthors}{The spherical determinant obstruction}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+We give a second argument for the rank-two obstruction in the companion paper. Fullness permits cancellation in the representation category and removes the need to compute a derived cofiber. The supplied Lean file proves the categorical implication and its specialization at five. Application to the Emerton--Gee stack uses external identifications listed on the second page.
+\end{abstract}
+\maketitle
+\section{The theorem checked by Lean}
+Consider a group $G$ with subgroup $K$. Write $I=G/K$, $P_n=(\mathbb Z/5^{n+1})^{(I)}$ for $n\ge0$, and $M=P_0$. Superscript $(I)$ denotes finite support. The extra object $M'$ is the same induction with coefficients $\operatorname{Hom}_{\mathrm{ab}}(\mathbb F_5,\mathbb F_5)$. Morphisms are additive intertwining maps. The file constructs the coset action and proves that the arrows are linear for scalars in the inverse limit of the residue rings. The indexing starts at zero, one below the indexing in the paper.
+
+Let $\mathcal C=\prod_i\mathcal C_i$ be a product of categories with zero morphisms. Write $a_i$ for the residual determinant label of piece $i$, regarded modulo five. An ordinary duality $D$ takes the input on $i^*$ to the output on $i$ by a contravariant functor preserving zero endomorphisms, with $a_{i^*}a_i=1$ modulo five. The labels need not be distinct.
+\begin{thm}
+There is no fully faithful functor $F$ from the indicated permutation modules to $\mathcal C$ with $F(M')\simeq D(F(M))$ such that for every $i$ with $2a_i\ne1\pmod5$ and every $n$, some transition $F(P_m)_i\to F(P_n)_i$, $m\ge n$, is zero.
+\end{thm}
+This is \code{EGH.Spherical.no_untwisted_five}. There is also a proof for each $p\ge5$ with the corresponding residue data. The conclusion is about the specified categorical inputs. Lean has no built-in identification of these categories with the arithmetic ones.
+
+\begin{proof}
+Write $X=F(M)$. On a disallowed piece choose $m$ giving the zero transition to level zero. Write $r:P_m\to M$ for reduction and $e_i$ for the endomorphism of $X$ equal to the identity on $i$ and zero elsewhere. Under full faithfulness the vertical maps below are bijections.
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+\operatorname{End}(M)\ar[r,"{-}\,\circ r"]\ar[d,"F"'] &
+\operatorname{Hom}(P_m,M)\ar[d,"F"] \\
+\operatorname{End}(X)\ar[r,"{-}\,\circ F(r)"']&
+\operatorname{Hom}(F(P_m),X).
+\end{tikzcd}
+\]
+The top map is injective. A finite-support function lifts by choosing its least residue at each coset, with zero lifted to zero. Hence the bottom map is injective. Since $e_iF(r)=0F(r)$, we get $e_i=0$. This works one piece at a time. It uses no claim that $F(r)$ is an epimorphism in an ambient derived category.
+
+The pairing $(x,y)\mapsto xy$ identifies $M$ with $M'$ by evaluation at $1$ on the inverse side. Consequently $X\simeq D(X)$. Every remaining piece has label $3$, and its dual partner has label $2$. As the latter has zero identity, so does its dual, and hence the original piece. Thus $1_X=0$. Faithfulness contradicts the distinct identity and zero maps on $M$, distinguished by the characteristic function of the identity coset.
+\end{proof}
+
+\newpage
+\section{What remains external to Lean}
+The precise comparison theorem is \code{EGH.Ambient.no_ambient_five}. It concerns an arbitrary source category $\mathcal B$, a fully faithful inclusion $J$ of the preceding test category, and a contravariant functor $D_s$ on $\mathcal B$. It assumes $D_s(JM)\simeq J(M')$ and a determinant condition on the pieces meeting a specified locus. It rules out a fully faithful $A:\mathcal B\to\mathcal C$ with both the stated objectwise duality isomorphisms and an integrally supported pro-presentation. The proof constructs $F=AJ$ and applies the first theorem. The following comparison with \cite[Conj.~6.1.15]{EGH} is mathematical commentary outside the kernel check.
+
+\smallskip\noindent\textbf{Source.}
+Take $G=\mathrm{GL}_2(\mathbb Q_5)$, $K=\mathrm{GL}_2(\mathbb Z_5)$, and coefficients $\mathbb Z_5$. The passage to the smooth representation category, finite presentation, local coherence and full embedding of its heart into the derived category require external facts. See \cite[Rem.~6.1.6]{EGH} and \cite{Tim}. The highest-weight calculation for $(1,0)$ is checked. Identification of the smooth crystalline type uses \cite[Thm.~8.2.1]{EG}. Equation~(6.1.7) of \cite{EGH} supplies \code{SourceFormula}, with the shift $[5]$ included. Identify $(\mathbb Q_5/\mathbb Z_5)[5]$ with $\mathbb F_5$ by $j\mapsto j/5$ in the reverse direction. Lean verifies the ensuing finite pairing and its induction. It does not compute derived Hom over the completed group algebra.
+
+\smallskip\noindent\textbf{Target and determinant.}
+Lean constructs a compatible fourth root $u\equiv2\pmod5$ from $x_0=2$, $x_{n+1}=x_n+(x_n^2+1)$. Local reciprocity identifies a tame element with this cyclotomic value, using the inverse unit if the convention requires it. The determinant decomposition of the actual stack and its derived categories, and the assertion that $\varepsilon\det$ is unramified for this crystalline type, are external. See \cite[(7.1.1)]{EGH} and \cite[Def.~C.1.3 and proof of Prop.~C.1.5]{DEG}. Ordinary linear duality in \cite[\S6.1.8]{EGH} inverts the labels. The shift $[4]$ in (6.1.16) is absorbed into the component functors.
+
+\smallskip\noindent\textbf{Integral support.}
+A presentation by pushforwards from the crystalline locus as in \cite[Def.~B.3.31(1)]{DEG} gives the required vanishing on disjoint open and closed pieces. For a tower $S$ and constant target $Y$ the comparison used here is $\pi_0\operatorname{Map}_{\rm Pro}(S,cY)=\operatorname{colim}_n\pi_0\operatorname{Map}(S_n,Y)$. Only maps to constants occur. The code builds this set-level colimit by a quotient, permits different index diagrams, and proves eventual vanishing from the resulting retraction. The comparison from the actual higher category and the interpretation of the completed lattice remain external. A statement solely about the generic fiber would not give this conclusion.
+
+\smallskip\noindent\textbf{Scope and controls.}
+The inverse-cyclotomic twist changes $2$ to $2\cdot3^2=3$ modulo five. The computation is checked for inverse-transpose matrices. The argument leaves that normalization and the fixed-central-character construction in \cite{DEG} untouched. The file also constructs a fully faithful supported embedding into a pair of opposite categories for which duality compatibility fails. This tests that the two other requirements can coexist.
+
+\smallskip\noindent\textbf{Reproduction.}
+Run \code{sh verify.sh} with Lean 4.19.0 in the extracted directory. The primary file imports only \code{Std}. A separate driver replays all safe non-partial declarations into a fresh environment with Lean's kernel and audits the logical dependencies. There are no proof placeholders or new logical axioms.
+
+\begin{thebibliography}{4}\raggedright
+\bibitem{DEG} A.~Dotto, M.~Emerton and T.~Gee,
+\emph{A categorical $p$-adic Langlands correspondence for
+$\mathrm{GL}_2(\mathbb Q_p)$},
+\href{https://arxiv.org/abs/2603.26887v2}{arXiv:2603.26887v2} (2026).
+\bibitem{EG} M. Emerton and T. Gee, \href{https://www.ma.imperial.ac.uk/~tsg/Index_files/moduli.pdf}{\emph{Moduli stacks of \'etale $(\varphi,\Gamma)$-modules and the existence of crystalline lifts}}, Theorem~8.2.1.
+\bibitem{EGH} M.~Emerton, T.~Gee and E.~Hellmann,
+\emph{An introduction to the categorical $p$-adic Langlands program},
+\href{https://arxiv.org/abs/2210.01404v5}{arXiv:2210.01404v5}.
+\bibitem{Tim} J.~Timmins,
+\href{https://arxiv.org/abs/2103.13765}{\emph{Coherence of augmented Iwasawa algebras}},
+Adv. Math. \textbf{417} (2023), 108916.
+\end{thebibliography}
+\end{document}

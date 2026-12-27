@@ -1,0 +1,42 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+EGH.Spherical.no_untwisted_five.{u, v, u_1, u_2, u_3} {G : Type u} {I : Type v} (π : Permutations G I)
+  (pieces : Pieces 5) (dual : pieces.OrdinaryDual) (i : I) : ¬Spherical.Candidate π 5 pieces dual
+EGH.Ambient.no_ambient_five.{u, v, w, x, y, z, u_1, u_2} {G : Type u} (H : GroupPair G) (B : Cat)
+  (J : Functor (Spherical.category H.permutations 5) B) (Ds : Contra B) (L : Pieces 5) (Dt : L.OrdinaryDual)
+  (crys : L.Idx → Prop) (jf : J.Full) (ji : J.Faithful) (src : Ambient.SourceFormula H 5 B J Ds)
+  (det : ∀ (i : L.Idx), crys i → L.label i % 5 = ↑(FourthRoot.inverse.coord 0)) :
+  ¬∃ A, A.Full ∧ A.Faithful ∧ Ambient.Compatible 5 B Ds L Dt A ∧ Ambient.Supported H 5 B J L crys A
+EGH.Ambient.no_ambient_functor.{u, v, w, x, y, z, u_1, u_2} {G : Type u} (H : GroupPair G) (p : Nat) [NeZero p]
+  (B : Cat) (J : Functor (Spherical.category H.permutations p) B) (Ds : Contra B) (L : Pieces p) (Dt : L.OrdinaryDual)
+  (crys : L.Idx → Prop) (hp : 5 ≤ p) (jf : J.Full) (ji : J.Faithful) (src : Ambient.SourceFormula H p B J Ds)
+  (det : Ambient.DetInput p L crys) :
+  ¬∃ A, A.Full ∧ A.Faithful ∧ Ambient.Compatible p B Ds L Dt A ∧ Ambient.Supported H p B J L crys A
+'EGH.trivial_weight' does not depend on any axioms
+'EGH.finitePontryagin' depends on axioms: [propext, Quot.sound]
+'EGH.Spherical.Intertwiner.linear' depends on axioms: [propext, Quot.sound]
+'EGH.FourthRoot.exact_order_four' depends on axioms: [propext, Quot.sound]
+'EGH.FourthRoot.labels' depends on axioms: [propext, Quot.sound]
+'EGH.FourthRoot.inverse_spec' depends on axioms: [propext, Quot.sound]
+'EGH.Spherical.dualIso' depends on axioms: [propext, Quot.sound]
+'EGH.Spherical.cancel' depends on axioms: [propext, Quot.sound]
+'EGH.TameMatrix.tame5_labels' depends on axioms: [propext, Quot.sound]
+'EGH.TameMatrix.tame_labels' depends on axioms: [propext, Quot.sound]
+'EGH.Pieces.integral_of_diagram' depends on axioms: [propext, Quot.sound]
+'EGH.Blocks.no_embedding' depends on axioms: [propext, Quot.sound]
+'EGH.Spherical.no_untwisted_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EGH.Spherical.no_untwisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EGH.Spherical.no_supported_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EGH.Ambient.no_ambient_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EGH.Ambient.no_ambient_functor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EGH.Control.incl_full' depends on axioms: [Quot.sound]
+'EGH.Control.incl_faithful' depends on axioms: [Quot.sound]
+'EGH.Control.incl_integral' depends on axioms: [Quot.sound]
+'EGH.Control.fails_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axioms of the replayed declarations: #[propext, Quot.sound, Classical.choice]
+Kernel replay OK: EGH.Ambient.no_ambient_five
+Kernel replay OK: EGH.Ambient.no_ambient_functor
+Kernel replay OK: EGH.Spherical.no_untwisted_five
+Kernel replay OK: EGH.Spherical.no_untwisted
+Kernel replay OK: EGH.Spherical.no_supported_diagram
+Kernel replay OK: EGH.Control.fails_duality
+Replayed 716 safe, non-partial declarations. No new logical axioms.

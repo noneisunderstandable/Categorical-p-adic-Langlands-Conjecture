@@ -1,0 +1,6 @@
+name = "TameDuality"
+version = "1.0.0"
+defaultTargets = ["DualityObstruction"]
+
+[[lean_lib]]
+name = "DualityObstruction"
