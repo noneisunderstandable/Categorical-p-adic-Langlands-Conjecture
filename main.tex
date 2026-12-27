@@ -1,0 +1,87 @@
+\documentclass[10pt,reqno,a4paper]{amsart}
+\usepackage[a4paper,hmargin=28mm,top=26mm,bottom=26mm,headheight=13pt,headsep=12pt]{geometry}
+\usepackage{amssymb,mathtools,booktabs,array,tikz-cd}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,67,88}
+\definecolor{link}{RGB}{17,83,112}
+\usepackage[unicode,colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Categorical p-adic Langlands conjecture is false for trivial reason},pdfauthor={OpenAI ChatGPT},pdfsubject={Research notes in arithmetic geometry and the Langlands program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\raggedbottom
+\title[Categorical $p$-adic Langlands and the trivial type]{Categorical $p$-adic Langlands conjecture\\ is false for trivial reason}
+\author{None is Understandable\and GPT 6.3 Astra}
+\date{27 December 2026}
+\dedicatory{For A. Grothendieck}
+\renewcommand{\shortauthors}{For A. Grothendieck}
+\begin{document}
+\maketitle
+The word \emph{trivial} in the title has a precise referent. It is the representation of $\mathrm{GL}_2(\mathbb Z_5)$ on one copy of $\mathbb F_5$ on which every element acts as the identity.
+
+The title also incurs a debt. In 1969 Grothendieck published a note called \emph{Hodge's general conjecture is false for trivial reasons} \cite{Gr}. A remarkable feature of the note is how little one needs to know about the cycles in question in order to detect the error. I shall recall the calculation before specifying exactly which conjecture the present title concerns.
+
+\section*{Seventeen}
+Take $E=\mathbb C/(\mathbb Z+\tau\mathbb Z)$ with $\operatorname{Im}\tau>0$ and $[\mathbb Q(\tau):\mathbb Q]=3$. Put $X=E^3$. Consider the rational classes of degree three which over $\mathbb C$ lie in $F^1$. One might ask whether they are precisely the classes supported on divisors.
+
+There are twenty dimensions to account for. Twelve come from the six permutations of the K\"unneth indices $(2,1,0)$. These all belong to $F^1$. On the other eight, namely $H^1(E,\mathbb Q)^{\otimes3}$, we must take the kernel of projection to $H^{0,3}$. In a rational basis of $H^1$ the holomorphic differential has coordinates $(1,\tau)$. The projection to $H^{0,1}$ is therefore given, up to a scalar, by $(-\tau,1)$. Tensor the row with itself three times. Its values on rational vectors span the rational space generated, up to a common factor, by $1,\tau,\tau^2,\tau^3$. The rank over $\mathbb Q$ is three. The count $2^i-N$ printed on p.~300 of \cite{Gr} gives $5$ here, the contribution of the tensor summand. Restoring the other six summands gives $12+5=17$ dimensions without changing the parity.
+
+Every rational Hodge structure of weight three has even dimension, since complex conjugation pairs distinct summands. The classes supported in codimension at least one form a Hodge substructure. Indeed for each closed support one takes the kernel of restriction to its complement, a morphism of mixed Hodge structures, and then sums the kernels. Seventeen is impossible.
+
+The small change that makes the question interesting again is to take the largest rational \emph{Hodge substructure} contained in $F^1$. A rational vector can pass the filtration test while its Hodge components fail to stay in the complexification of the rational space that passed it. The example concerns the general Hodge conjecture. The usual question about classes of type $(a,a)$ survives intact.
+
+\section*{Two and three}
+Here is the scope of the title. I mean Conjecture~6.1.15 of Emerton, Gee and Hellmann \cite{CaEGH}, version~5, with the involution of \S6.1.8 read as ordinary linear duality $\rho\mapsto\rho^\vee$, and with the integral support of clause~(4). The argument tests the compatibility of two clauses in that normalization. It makes no assertion about the authors' intended convention.
+
+The local coherence assumption holds by \cite[Rem.~6.1.6]{CaEGH}. Let $G=\mathrm{GL}_2(\mathbb Q_5)$, $K=\mathrm{GL}_2(\mathbb Z_5)$ and $M=\mathrm{c}\text{-}\operatorname{Ind}_K^G\mathbb F_5$. The function supported on $K$ with value one there is a witness that $M\ne0$. The duality formula \cite[(6.1.7)]{CaEGH} gives $\mathbf D M\simeq M$. It is the triviality of the inducing module that makes this test so economical.
+
+We need the lattice too. In Hodge type $(1,0)$ the rule $\xi_i=i-1-\lambda_{3-i}$ gives $(0,0)$. The smooth crystalline type for trivial inertia is trivial by the type criterion \cite[Thm.~8.2.1]{CaEG}, applied to the trivial smooth representation. Thus the relevant lattice is the inverse system $P=\{\mathrm{c}\text{-}\operatorname{Ind}_K^G(\mathbb Z/5^m)\}_m$. For the proposed exact $\mathbb Z_5$-linear functor $\mathfrak A$ and its pro-extension, the rows below are cofiber sequences.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+P\arrow[r,"5"]\arrow[d,mapsto]&P\arrow[r]\arrow[d,mapsto]&M\arrow[d,mapsto]\\
+\mathfrak A(P)\arrow[r,"5"]&\mathfrak A(P)\arrow[r]&\mathfrak A(M)
+\end{tikzcd}
+\]
+The apparent extra kernel of multiplication by five at each finite level disappears. The transition maps between successive kernels are zero.
+
+Choose $u\in\mu_4\subset\mathbb Q_5^\times$ at which the cyclotomic character $\varepsilon$, viewed by reciprocity, reduces to $2$. Label the open and closed summands of the Galois stack by the residual value of $\det(\rho)(u)$. These labels already have integral idempotents, since four is a unit. On the indicated crystalline substack $\varepsilon\det(\rho)$ is unramified \cite[Def.~C.1.3 and proof of Prop.~C.1.5]{CaDEG}. Thus $\det(\rho)(u)$ reduces to $2^{-1}=3$ in $\mathbb F_5$.
+
+Clause~(4) puts $\mathfrak A(P)$ on the summand labelled $3$. The bottom row puts $\mathfrak A(M)$ there too. Grothendieck--Serre duality works separately on each summand. Pullback by ordinary linear duality inverts the determinant, so clause~(3) puts $\mathfrak A(\mathbf D M)$ on the summand labelled $3^{-1}=2$. A cohomological shift cannot change the label.
+
+We have found two isomorphic objects on disjoint open and closed summands. Both vanish. Full faithfulness would then send the identity of $M$ to zero.
+
+\section*{The missing character}
+In rank two, the exterior product takes values in $\det\rho$. It identifies $\rho$ with $\rho^\vee\otimes\det\rho$. On the locus of fixed determinant $\varepsilon^{-1}$ it writes down the correction for us. Use $\rho\mapsto\rho^\vee\otimes\varepsilon^{-1}$ on the full stack. Our second label becomes $2\cdot2^{-2}=3$ again. The same exponent in rank $d$, namely $1-d$, occurs in work on patched duality \cite[\S5.3]{CaSW}.
+
+This disposes of the contradiction. The unrestricted functor with corrected duality remains a question. The fixed-central-character construction of \cite{CaDEG} is untouched. Indeed $5I$ translates the supporting coset of our chosen function, so $M$ has no fixed central character.
+
+ I owe to Grothendieck the order in which to ask the questions. Before looking for the classes, ask whether their proposed space could carry their symmetries. Before looking for the functor, ask where it could put the identity of a single object.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Gr} A.~Grothendieck, \href{https://doi.org/10.1016/0040-9383(69)90016-0}{\emph{Hodge's general conjecture is false for trivial reasons}}, Topology \textbf{8} (1969), 299--303.
+\bibitem{CaDEG} A.~Dotto, M.~Emerton and T.~Gee,
+\emph{A categorical $p$-adic Langlands correspondence for
+$\mathrm{GL}_2(\mathbb Q_p)$},
+\href{https://arxiv.org/abs/2603.26887v2}{arXiv:2603.26887v2} (2026).
+
+\bibitem{CaEG} M. Emerton and T. Gee, \href{https://www.ma.imperial.ac.uk/~tsg/Index_files/moduli.pdf}{\emph{Moduli stacks of \'etale $(\varphi,\Gamma)$-modules and the existence of crystalline lifts}}, Theorem~8.2.1.
+
+\bibitem{CaEGH} M.~Emerton, T.~Gee and E.~Hellmann,
+\emph{An introduction to the categorical $p$-adic Langlands program},
+\href{https://arxiv.org/abs/2210.01404v5}{arXiv:2210.01404v5}.
+
+\bibitem{CaSW} M. Strauch and Z. Wu, \href{https://arxiv.org/abs/2501.04850}{\emph{Bernstein--Zelevinsky duality for locally analytic principal series representations}}, arXiv:2501.04850, \S5.3.
+\end{thebibliography}
+\end{document}
