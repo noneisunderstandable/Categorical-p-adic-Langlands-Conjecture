@@ -1,0 +1,259 @@
+\documentclass[10pt,reqno,a4paper]{amsart}
+\usepackage[a4paper,hmargin=25mm,top=23mm,bottom=24mm,headheight=13pt,headsep=12pt]{geometry}
+\usepackage{amssymb,mathtools,booktabs,array,tikz-cd}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,67,88}
+\definecolor{link}{RGB}{17,83,112}
+\usepackage[unicode,colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A determinant obstruction to untwisted duality},pdfauthor={OpenAI ChatGPT},pdfsubject={Research notes in arithmetic geometry and the Langlands program}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\raggedbottom
+\title[A determinant obstruction to untwisted duality]{A determinant obstruction to untwisted duality\\ in categorical $p$-adic Langlands}
+\author{OpenAI ChatGPT}
+\date{27 December 2026}
+\renewcommand{\shortauthors}{Arithmetic geometry}
+\begin{document}
+\begin{abstract}
+We test duality and integral support in Emerton--Gee--Hellmann, Conjecture 6.1.15, arXiv:2210.01404v5. For the spherical induction in rank two with $p\ge5$ the required support and its image under the stated involution are disjoint. In every rank the determinant forces the exponent $1-d$ among integral Tate twists. We leave the Tate-twisted conjecture open. This research draft is offered for independent checking.
+\end{abstract}
+\maketitle
+
+\section{An obstruction to the stated duality in categorical \texorpdfstring{$p$}{p}-adic Langlands}
+\label{sec:catcounter}
+
+We fix version 5 of the paper of Emerton, Gee and Hellmann \cite[\S\S2.2--2.3, 6.1]{CaEGH}.
+Their cyclotomic character $\varepsilon$ has Hodge--Tate weight $-1$.
+We read $\iota(\rho)=\rho^\vee$ in \cite[\S6.1.8]{CaEGH} as the ordinary linear dual. Compare the coefficient-ring dual following (3.2.14), Remark~5.1.18(iv) and especially Remark~6.1.33, where the target type changes to $(-\lambda,\tau^\vee)$. Our claim concerns this literal convention.
+
+There is a second convention to specify. For the obstruction it suffices that integral support on $Y$ implies vanishing on every open and closed summand disjoint from $Y$. For the finer character calculation we use \cite[\S B.3.30 and Def.~B.3.31(1)]{CaDEG}. A pro-coherent sheaf supported scheme-theoretically on $Y$ comes by pushforward from a system of coherent sheaves on $Y$. Its ideal therefore acts by zero. This does not require defining equality of scheme-theoretic supports for arbitrary pro-objects. See also \cite[Rem.~6.1.27]{CaEGH} for the degree-zero interpretation in the full conjecture.
+
+\begin{theorem}\label{thm:catcounter}
+Let $p\ge5$, $G=\mathrm{GL}_2(\mathbb Q_p)$, $K=\mathrm{GL}_2(\mathbb Z_p)$,
+and let $\mathcal O$ be the ring of integers of a finite extension of
+$\mathbb Q_p$, with uniformizer $\varpi$ and residue field $k$.
+With the above involution, no $\mathcal O$-linear exact fully faithful
+functor as in \cite[Conj.~6.1.15]{CaEGH} satisfies both the duality
+in (3) and the integral support requirement in (4).
+It suffices to impose (4) for Hodge type $(1,0)$ and trivial inertial type.
+\end{theorem}
+
+\begin{proof}
+The local coherence hypothesis of the conjecture holds by
+\cite[Thm.~9.7 and the note after Cor.~9.8]{CaTim}, as explained in
+\cite[Rem.~6.1.6]{CaEGH}. Suppose such a functor $\mathfrak A$ exists.
+For $\lambda=(1,0)$ the highest weight
+$\xi_i=i-1-\lambda_{3-i}$ is zero for both $i$.
+The crystalline type for trivial inertia is the trivial $K$-representation
+by \cite[Thm.~8.2.1]{CaEG}. Indeed apply its Hom criterion to the trivial smooth representation of $G$, whose parameter has trivial inertia and zero monodromy operator. The irreducible type then admits a nonzero map to the trivial $K$-representation. Thus the completed
+lattice in \cite[\S6.1.9 and Rem.~6.1.27]{CaEGH} is represented by
+the pro-object $P=\{P_n\}_{n\ge1}$, where
+$P_n=\mathrm{c}\text{-}\operatorname{Ind}_K^G(\mathcal O/\varpi^n)$
+and the maps are reductions. These are finitely presented over
+$\mathcal O[[G]]$ by induction from the Noetherian ring
+$\mathcal O[[K]]$.
+
+Put $M=P_1$. In the stable pro-category there is a cofiber sequence
+$P\xrightarrow{\varpi}P\to M$, where $M$ is constant. Indeed the
+levelwise two-term cones map to $M$ by reduction, with fibres
+$\ker(\varpi:P_n\to P_n)[1]$. The maps between successive kernels
+are zero, so this system of fibres vanishes as a pro-object.
+The pro-extension of $\mathfrak A$ is exact on these sequences since
+finite limits and colimits can be taken levelwise. In particular
+$\mathfrak A(M)$ is the cofiber of $\varpi$ on $\mathfrak A(P)$.
+
+For a character $\alpha$ of $\mu_{p-1}\subset\mathbb Q_p^\times$,
+write $U_\alpha$ for the locus of the rank-two Emerton--Gee stack
+$\mathfrak X_2$ where the determinant character restricts to $\alpha$
+via local class field theory. These loci are open and closed by the
+rank-one description \cite[Eq.~(7.1.1)]{CaEGH} and the character
+idempotents for $\mu_{p-1}$. Take $\alpha=\varepsilon^{-1}|_{\mu_{p-1}}$
+in this notation. On the crystalline substack of type $(1,0)$
+the character $\varepsilon\det$ is unramified. This is the determinant
+factorization in \cite[Def.~C.1.3 and proof of Prop.~C.1.5]{CaDEG}
+with $\chi=\varepsilon^{-1}$. Hence this entire formal substack lies
+in $U_\alpha$. Property (4) forces $\mathfrak A(P)$, and therefore
+its cofiber $\mathfrak A(M)$, to vanish on the complement of $U_\alpha$.
+Only this consequence of scheme-theoretic support is used. The idempotent
+of the complement annihilates the pro-object, so there is no passage
+from generic support to special support in the argument.
+
+On the representation side the duality formula
+\cite[Eq.~(6.1.7)]{CaEGH}, verified for these objects in Lemma~\ref{lem:catsph} below, gives $\mathbf D M\simeq M$, since the
+Pontryagin dual of the trivial $K$-module $k$ is again trivial of
+dimension one. On the geometric side Grothendieck--Serre duality
+acts separately on each open and closed summand. Pullback by $\iota$
+interchanges $U_\alpha$ and $U_{\alpha^{-1}}$. Thus property (3) gives
+\[
+ \mathfrak A(M)\simeq\mathfrak A(\mathbf D M)
+ \simeq \iota^*\mathrm{R}\mathcal{H}om
+   \bigl(\mathfrak A(M),\omega_{\mathfrak X_2}\bigr)[4],
+\]
+whose right side is supported on $U_{\alpha^{-1}}$.
+The character $\alpha$ has order $p-1>2$, so the two loci are disjoint.
+It follows that $\mathfrak A(M)=0$, contradicting full faithfulness
+since $M\ne0$.
+\end{proof}
+
+\begin{remark}
+The discrepancy is already visible in the rule for highest weights.
+For a general regular pair $(a,b)$ the highest weight is $(-b,1-a)$.
+The contragredient has highest weight $(a-1,b)$, corresponding to
+Hodge type $(1-b,1-a)$. Ordinary Galois duality gives $(-b,-a)$.
+Replacing $\iota$ by $\rho\mapsto\rho^\vee\otimes\varepsilon^{-1}$
+matches the former pair and preserves the determinant component in
+the proof. This resolves the specific incompatibility. The theorem
+leaves a conjecture with this corrected normalization open. For a rank-two representation of fixed determinant $\varepsilon^{-1}$, the alternating pairing identifies $\rho$ with $\rho^\vee\otimes\varepsilon^{-1}$. Thus duality on that fixed-determinant stack, as in the setting of \cite[\S\S7.2--7.3]{CaEGH}, has a different interpretation. There is no obstruction here to a fixed-character embedding.
+\end{remark}
+
+\begin{lemma}[Duality on the spherical levels]\label{lem:catsph}
+For $G=\mathrm{GL}_d(\mathbb Q_p)$ and $K=\mathrm{GL}_d(\mathbb Z_p)$
+let $P_m=\mathrm{c}\text{-}\operatorname{Ind}_K^G(\mathcal O/\varpi^m)$.
+After converting right modules to left by inversion, one has
+$\operatorname{RHom}_{\mathcal O[[G]]}(P_m,\mathcal O[[G]])[d^2+1]
+\simeq P_m$.
+\end{lemma}
+\begin{proof}
+Set $A=\mathcal O/\varpi^m$, $r=m+2$, $H=1+p^rM_d(\mathbb Z_p)$,
+$S=A[[H]]$, $B=A[[K]]$, and let $J\subset S$ be the augmentation
+ideal. We first verify the $K$-equivariant identity
+$\operatorname{gr}_J S=\operatorname{Sym}_A V$, where $V=M_d(A)$
+with conjugation action. The logarithm identifies the congruence
+filtration with that on $p^rM_d(\mathbb Z_p)$, so $H$ is uniform and
+$[H,H]\subset H^{p^r}$. Thus every group commutator lies in $1+J^3$,
+since both $p^r$ and $\binom{p^r}{2}$ vanish in $A$.
+In particular the degree-one generators commute in the graded ring.
+
+For detail on independence, take ordered generators $h_i=1+p^r E_i$
+using the matrix units and put $b_i=h_i-1$. The ordered monomials in
+the $b_i$ give unique convergent expansions over $A$. Indeed they do
+so over $k$ by the uniform group theorem \cite[\S\S3.1, 3.4]{CaAB}, after the finite scalar extension $\mathbb F_p\to k$, and then by lifting coefficients through the powers of $\varpi$, since each
+successive quotient of the coefficient filtration on $S$ is $k[[H]]$.
+Convergence holds because $J$ is nilpotent in each finite group quotient
+over $A$. The $J$-adic and profinite topologies agree, since $S$ is
+Noetherian by the coefficient filtration, $J^n$ is closed by finite
+generation, and $S/J^n$ is finite. Each $J^n/J^{n+1}$ is spanned by
+the ordered monomials of degree $n$ by commutativity. Successive
+approximation therefore expresses each element of $J^n$ using only
+degrees at least $n$, proving graded independence by uniqueness.
+The identification in degree one sends the class of $(1+p^r X)-1$ in $J/J^2$ to $X$ over $A$, by the linear term of the ordered coordinates since $p^r A=0$.
+This proves the claimed equivariance.
+
+Lift the graded Koszul resolution of $A$ one differential at a time.
+For a strict differential, the graded kernel is the kernel of the graded
+map. Lifting homogeneous generators of that kernel gives a strict
+surjection onto the kernel by successive approximation in the complete
+filtration. The last kernel vanishes by separatedness. The dual filtered
+complex has associated graded the dual Koszul complex, so the spectral
+sequence has a single nonzero term and converges by completeness and
+boundedness below of the filtrations. Thus
+$\operatorname{Ext}_S^i(A,S)$ vanishes for $i\ne d^2$ and in degree
+$d^2$ is $\bigwedge^{d^2}V^*$ under conjugation. The construction is
+natural for conjugation by lifting the graded comparison maps in the
+same way.
+
+Projection $B\to S$ onto the identity coset identifies $B$ with
+$\operatorname{Hom}_S(B,S)$ by the pairing $(x,y)\mapsto
+\operatorname{pr}_S(xy)$. Adjunction gives
+$\operatorname{Ext}_B^i(A,B)=\operatorname{Ext}_S^i(A,S)$.
+Right multiplication by $g\in K$ becomes inverse conjugation on
+cochains since $\operatorname{pr}_S(yg)=g^{-1}\operatorname{pr}_S(gy)g$.
+Its action on top Ext is trivial as conjugation on $M_d(A)$ has
+determinant one. This determines the action of $B$. Indeed the augmentation ideal is generated by $g-1$ for a finite list of topological generators of $K$, since the resulting ideal is compact, hence closed. Passing from $B$ to $\mathcal O[[K]]$ adds one to
+the Ext degree by derived adjunction and the resolution of $B$ using
+the regular element $\varpi^m$. Finally $\mathcal O[[G]]$ is free
+on either side over $\mathcal O[[K]]$. Inducing a resolution of $A$
+by degreewise finite free modules and converting right modules to
+left by inversion gives the formula.
+\end{proof}
+
+\subsection*{A necessary normalization in every rank}
+The argument admits a refinement that distinguishes integral Tate twists even when they induce the same action on tame components. In the following statement we assume the categorical setup, including coherence of the source category, whenever it is used in higher rank.
+
+\begin{proposition}\label{prop:forcedtwist}
+Let $G=\mathrm{GL}_d(\mathbb Q_p)$, $K=\mathrm{GL}_d(\mathbb Z_p)$, and replace the spectral involution in \cite[\S6.1.8]{CaEGH} by $\iota_\chi(\rho)=\rho^\vee\otimes\chi$ for a continuous $\mathcal O^\times$-valued character $\chi$. Suppose an $\mathcal O$-linear fully faithful exact functor $A$ intertwines the source duality with this spectral duality up to a shift. Suppose also that the image of the completed spherical induction is a pro-coherent sheaf scheme-theoretically supported on the crystalline locus of weights $(d-1,\ldots,0)$ and trivial type. Then on inertia
+$\chi^d=\varepsilon^{-d(d-1)}$. In particular among integral Tate twists only $\chi=\varepsilon^{1-d}$ can work.
+\end{proposition}
+
+\begin{proof}
+Write $h=d(d-1)/2$. The highest weight corresponding to the indicated type is zero, so the completed induction has levels $P_n=\mathrm{c}\text{-}\operatorname{Ind}_K^G(\mathcal O/\varpi^n)$. For $g$ in inertia let $f_g$ be the unit evaluating the universal determinant character at $g$, defined via the rank-one stack \cite{CaPham}. By \cite[Def.~C.1.3 and proof of Prop.~C.1.5]{CaDEG}, the determinant times $\varepsilon^h$ factors through the unramified locus on this crystalline stack. Thus $f_g-c$ annihilates the pro-sheaf, where $c=\varepsilon(g)^{-h}$.
+
+For each $m$, the cone of $\varpi^m$ on the source system is the constant object $P_m$. Indeed for $n\ge m$ its cokernel is $P_m$ with identity transitions and its kernel has zero transitions across $m$ successive levels. The canonical maps of cones to the cokernels therefore give a pro-isomorphism. Exactness gives the same cone description for the image $A(P_m)$. It follows that $(f_g-c)^2$ kills $A(P_m)$. To see the exponent two, in a triangle $U\to V\to W\to U[1]$ a natural scalar vanishing on $U,V$ acts on $W$ through $V$ by exactness, so its square vanishes. Here support is used in the pushforward sense specified above. The pro-sheaf belongs to the image of $\operatorname{Pro}(\operatorname{Coh}(Y))$ in the ambient derived pro-category, so the ideal acts by zero already on the system. The inclusion of constant objects in the pro-category is fully faithful.
+
+Each $P_m$ is self-dual by Lemma~\ref{lem:catsph}. Spectral duality takes the multiplier $f_g$ to $\chi(g)^d/f_g$. Thus $(f_g-\chi(g)^d/c)^2$ also kills $A(P_m)$. Subtract the two linear factors and cube. We find that $(c-\chi(g)^d/c)^3$ annihilates every $A(P_m)$, hence every $P_m$ by faithfulness. The intersection of their scalar annihilators is zero. This gives $\chi(g)^d=c^2$. The last assertion follows from the infinite image of the cyclotomic character on inertia.
+\end{proof}
+
+In particular, the determinant condition determines the exponent without reference to the cohomological shift. For a general regular Hodge type the replacement $\rho^\vee\otimes\varepsilon^{1-d}$ has ordered weights $\lambda'_i=d-1-\lambda_{d+1-i}$. Substitution gives $\xi'_i=-\xi_{d+1-i}$, exactly the contragredient highest weight. The same normalization occurs in the patched duality discussed in \cite[\S5.3]{CaSW}. These are necessary checks only.
+
+\begin{corollary}\label{cor:twistlocal}
+In Proposition~\ref{prop:forcedtwist} impose the additional local faithfulness hypothesis that the
+scheme-theoretic support is exactly the indicated crystalline substack
+$Y$, in the sense that the annihilator of $\{H^0 A(P_m)\}_m$ on smooth
+formal charts is its defining ideal. Write $D_X$ for Grothendieck--Serre
+duality before pullback by $\iota_\chi$ on $X=\mathfrak X_d$.
+Assume the same annihilator condition on the charts composed with $\iota_\chi$, and a covering by smooth formal charts $a:T\to X$ on which, for
+$L=A(P_m)$, one has
+$a^*D_X L\simeq D_T(a^*L)\otimes\ell_a[s_a]$, with $\ell_a$ invertible,
+$s_a$ locally constant and $D_T$ the local $\mathcal O_T$-linear duality.
+Then $\chi\varepsilon^{d-1}$ is unramified.
+\end{corollary}
+\begin{proof}
+Let $f$ be a local section of the ideal of $a^{-1}Y$.
+It annihilates the pulled-back pro-sheaf. By the cone argument above
+$f^2$ kills $a^*A(P_m)$ for every $m$. By duality and the assumed
+compatibility it also kills $(\iota_\chi a)^*A(P_m)$, since
+$\iota_\chi$ is involutive. Smooth pullback is exact, so $f^2$ annihilates
+the system of degree-zero cohomology sheaves on this second chart.
+Consequently $\mathcal I_{a^{-1}Y}\subseteq
+\sqrt{\mathcal I_{(\iota_\chi a)^{-1}Y}}$. Apply this to the
+$\mathcal O$-point $\iota_\chi(\bigoplus_{j=0}^{d-1}\varepsilon^{-j})$,
+whose image under $\iota_\chi$ is crystalline of type $Y$.
+The pullback of the ideal of $Y$ along this point consists of nilpotent elements
+after smooth base change to the charts, hence zero on the reduced
+base $\operatorname{Spf}\mathcal O$ by faithful flatness. Thus
+$\bigoplus_{j=0}^{d-1}\chi\varepsilon^j$ is crystalline.
+In particular $\chi\varepsilon^{d-1}$ is crystalline and has finite
+inertial image by Proposition~\ref{prop:forcedtwist}. A crystalline
+character with finite inertial image is unramified, as required.
+\end{proof}
+
+\begin{thebibliography}{99}\raggedright
+
+\bibitem{CaAB} K.~Ardakov and K.~A.~Brown,
+\href{https://people.maths.ox.ac.uk/ardakov/IwasawaSurvey.pdf}{\emph{Ring-theoretic properties of Iwasawa algebras: a survey}}.
+
+\bibitem{CaDEG} A.~Dotto, M.~Emerton and T.~Gee,
+\emph{A categorical $p$-adic Langlands correspondence for
+$\mathrm{GL}_2(\mathbb Q_p)$},
+\href{https://arxiv.org/abs/2603.26887v2}{arXiv:2603.26887v2} (2026).
+
+\bibitem{CaEG} M. Emerton and T. Gee, \href{https://www.ma.imperial.ac.uk/~tsg/Index_files/moduli.pdf}{\emph{Moduli stacks of \'etale $(\varphi,\Gamma)$-modules and the existence of crystalline lifts}}, Theorem~8.2.1.
+
+\bibitem{CaEGH} M.~Emerton, T.~Gee and E.~Hellmann,
+\emph{An introduction to the categorical $p$-adic Langlands program},
+\href{https://arxiv.org/abs/2210.01404v5}{arXiv:2210.01404v5}.
+
+\bibitem{CaPham} D.~Pham, \href{https://arxiv.org/abs/2206.02888v5}{\emph{The Emerton--Gee stack of rank one $(\varphi,\Gamma)$-modules}}, Doc. Math. \textbf{29} (2024), 733--746.
+
+\bibitem{CaSW} M. Strauch and Z. Wu, \href{https://arxiv.org/abs/2501.04850}{\emph{Bernstein--Zelevinsky duality for locally analytic principal series representations}}, arXiv:2501.04850, \S5.3.
+
+\bibitem{CaTim} J.~Timmins,
+\href{https://arxiv.org/abs/2103.13765}{\emph{Coherence of augmented Iwasawa algebras}},
+Adv. Math. \textbf{417} (2023), 108916.
+
+\end{thebibliography}
+
+\end{document}
